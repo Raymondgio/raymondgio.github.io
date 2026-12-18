@@ -4,47 +4,80 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Roadmap VION</title>
-<meta name="claude:search" content="Roadmap mingguan sebuah virtual office berisi AI agent lokal. Halaman berisi diagram fase Now sampai F4, status tiap agent, tugas yang menahan progres, dan log perubahan per minggu. Mirip product roadmap atau status board tim.">
+<meta name="claude:search" content="Roadmap mingguan sebuah virtual office berisi AI agent lokal. Halaman berisi peta sistem agent, progress per fase, board status tiap agent, blocker beserta apa yang dibuka, dan log mingguan. Mirip product roadmap, architecture map, dan kanban status board.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--card:light-dark(#ffffff,#0c3242);--mute:light-dark(#3d5c68,#9fc3d0);--hot:#ff2e7e;--ok:light-dark(#0f7a5a,#5fd3a8);--warn:light-dark(#a35a00,#ffb547);--line:light-dark(#b8d9e4,#1d4a5c)}
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--card:light-dark(#ffffff,#0c3242);--mute:light-dark(#3d5c68,#9fc3d0);--hot:#ff2e7e;--ok:light-dark(#0f7a5a,#5fd3a8);--warn:light-dark(#a35a00,#ffb547);--plan:light-dark(#7d97a1,#6f93a1);--line:light-dark(#b8d9e4,#1d4a5c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.08;margin:0}
-h1{font-size:clamp(30px,4.6vw,48px);max-width:22ch}
-h2{font-size:clamp(22px,3vw,30px);margin-bottom:14px}
+h1{font-size:clamp(30px,4.6vw,48px);max-width:24ch}
+h2{font-size:clamp(22px,3vw,30px);margin-bottom:6px}
+.sub{color:var(--mute);margin:0 0 16px;max-width:70ch}
 main{max-width:1240px;margin:0 auto;padding:28px 20px 56px}
 .meta{color:var(--mute);font-size:14px;margin:10px 0 0}
-.lead{max-width:68ch;margin:14px 0 0;font-size:17px}
-.lead b{color:var(--hot)}
-.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:22px}.hl div{background:var(--card);border-radius:12px;padding:12px 14px}.hl b{display:block;font:700 clamp(26px,3.4vw,36px)/1.05 "Space Grotesk",sans-serif}.hl span{font-size:14px;color:var(--mute)}
-figure{margin:24px 0 0;background:var(--card);border-radius:14px;padding:16px}
+section{margin-top:48px}
+.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin-top:22px}
+.hl div{background:var(--card);border-radius:12px;padding:12px 14px}
+.hl b{display:block;font:700 clamp(28px,3.6vw,40px)/1.05 "Space Grotesk",sans-serif}
+.hl span{font-size:14px;color:var(--mute)}
+figure{margin:0;background:var(--card);border-radius:14px;padding:16px}
+figure .scroll{overflow-x:auto}
 svg{display:block;width:100%;height:auto;color:var(--ink)}
+.map svg{min-width:720px}
 figcaption{color:var(--mute);font-size:14px;margin-top:8px}
-section{margin-top:44px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
-.ag{background:var(--card);border-radius:12px;padding:14px 16px}
-.ag h3{font-size:19px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.ag p{margin:6px 0 0;font-size:15px}
-.ag .role{color:var(--mute);font-size:14px;margin-top:2px}
-.pill{font:600 13px Inter,sans-serif;padding:2px 9px;border-radius:99px;white-space:nowrap}
-.s-ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
-.s-wait{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
-.s-block{background:color-mix(in srgb,var(--hot) 18%,transparent);color:var(--hot)}
-.s-plan{background:color-mix(in srgb,var(--mute) 18%,transparent);color:var(--mute)}
-.todo{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.todo li{background:var(--card);border-radius:12px;padding:12px 16px;border-inline-start:5px solid var(--hot)}
-.todo li.f1{border-color:var(--warn)}
-.todo b{display:block}
-.todo span{color:var(--mute);font-size:15px}
+/* svg node states */
+.n{fill:var(--card);stroke-width:2.5}
+.n-ok{stroke:var(--ok)}.n-wait{stroke:var(--warn)}.n-block{stroke:var(--hot)}.n-plan{stroke:var(--plan);stroke-dasharray:6 4}
+.team{fill:none;stroke:var(--line);stroke-width:1.5}
+.t-ok{fill:var(--ok)}.t-wait{fill:var(--warn)}.t-block{fill:var(--hot)}.t-plan{fill:var(--plan)}
+.lbl{font:600 11px Inter,sans-serif;fill:var(--mute)}
+.ttl{font:700 15px "Space Grotesk",sans-serif;fill:currentColor}
+.dsc{font:12px Inter,sans-serif;fill:var(--mute)}
+.ln{stroke:currentColor;stroke-width:1.6;fill:none}
+.lh{stroke:var(--hot);stroke-width:2;fill:none;stroke-dasharray:5 4}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+/* phases */
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}
+.ph{background:var(--card);border-radius:12px;padding:14px;position:relative}
+.ph.now{outline:3px solid var(--hot)}
+.ph h3{font-size:18px}
+.ph .k{font-size:13px;color:var(--mute)}
+.bar{height:10px;border-radius:99px;background:var(--line);margin:10px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.ph ul{margin:0;padding-inline-start:18px;font-size:14px}
+.ph .tag{position:absolute;top:-11px;inset-inline-end:12px;background:var(--hot);color:#fff;font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px}
+/* board */
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.board{grid-template-columns:minmax(0,1fr)}}
+.col{background:color-mix(in srgb,var(--card) 55%,transparent);border-radius:14px;padding:10px;border-top:5px solid var(--c)}
+.col h3{font-size:16px;margin:4px 4px 10px;display:flex;justify-content:space-between}
+.col h3 span{color:var(--mute);font-family:Inter,sans-serif;font-weight:600}
+.cd{background:var(--card);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.cd b{font-family:"Space Grotesk",sans-serif;font-size:16px}
+.cd .r{color:var(--mute);font-size:13px}
+.cd p{margin:4px 0 0;font-size:14px;line-height:1.45}
+/* unlocks */
+.unl{display:grid;gap:10px}
+.u{background:var(--card);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1.6fr);gap:12px;align-items:center}
+@media(max-width:640px){.u{grid-template-columns:minmax(0,1fr)}.u .arr{transform:rotate(90deg);justify-self:start}}
+.u .who{font:600 12px Inter,sans-serif;color:#fff;background:var(--hot);padding:2px 8px;border-radius:99px;display:inline-block;margin-bottom:4px}
+.u .who.f1{background:var(--warn)}
+.u b{display:block}
+.u small{color:var(--mute);font-size:13px;display:block}
+.arr{font:700 22px "Space Grotesk",sans-serif;color:var(--hot)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
 .log{display:grid;gap:10px}
 .log details{background:var(--card);border-radius:12px;padding:12px 16px}
 .log summary{cursor:pointer;font-weight:600;min-height:28px}
 .log ul{margin:8px 0 0;padding-inline-start:20px}
-.next{margin-top:28px;font-size:15px;color:var(--mute)}
-@media (prefers-reduced-motion:no-preference){.pulse{animation:p 2s ease-in-out infinite}@keyframes p{50%{opacity:.35}}}
+.next{margin-top:24px;font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:no-preference){.pulse{animation:p 2s ease-in-out infinite}@keyframes p{50%{opacity:.3}}}
 </style>
 </head>
 <body>
@@ -52,85 +85,102 @@ section{margin-top:44px}
 <h1>Tutup F1 dulu: extension Chrome masih menahan DEALO dan 2 sumber KARI</h1>
 <p class="meta">Update mingguan · versi 18 Des 2026 · update berikutnya Sabtu 19 Des 2026, 09:00 WIB</p>
 <div class="hl" id="hl"></div>
-<p class="lead">Lima agent sudah jalan di laptop, tapi <b>extension "VION on Chrome" belum terpasang</b>. Selama itu DEALO tidak bisa baca toko, dan Glassdoor + Glints di KARI tidak terbaca. Jadi fokus minggu ini: pasang extension, stabilkan F1, baru tambah agent baru.</p>
 
 <section>
-<h2>Ringkasan cepat per topik</h2>
-<div class="grid" id="agents"></div>
+<h2>Peta VION hari ini</h2>
+<p class="sub">Siapa bicara dengan siapa, dan di mana alurnya putus. Garis pink = putus karena extension Chrome belum terpasang.</p>
+<figure class="map">
+<div class="scroll">
+<svg viewBox="0 0 1000 480" role="img" aria-label="Peta sistem VION: Ray memberi perintah lewat Telegram dan Office UI ke VION, VION memakai Qwen lewat Hermes dan membagi tugas ke tim Karier, Belanja, Asisten dan Studio. Jalur ke Chrome Ray untuk DEALO dan Glassdoor/Glints putus karena extension belum terpasang. FILLO hanya submit setelah ya dari Ray.">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff2e7e"/></marker>
+</defs>
+<!-- approval loop -->
+<path class="ln" d="M720 62 V22 H80 V196" marker-end="url(#a)"/>
+<text x="400" y="16" class="lbl" text-anchor="middle">FILLO minta "ya" sebelum submit</text>
+<!-- Ray -->
+<rect class="n n-ok" x="20" y="200" width="130" height="80" rx="14"/>
+<text x="85" y="234" class="ttl" text-anchor="middle">Ray</text>
+<text x="85" y="254" class="dsc" text-anchor="middle">Telegram · Office UI</text>
+<!-- VION -->
+<rect class="n n-ok" x="215" y="190" width="170" height="100" rx="14"/>
+<circle class="t-ok" cx="237" cy="212" r="6"/>
+<text x="300" y="232" class="ttl" text-anchor="middle">VION</text>
+<text x="300" y="252" class="dsc" text-anchor="middle">lead · router link</text>
+<text x="300" y="270" class="dsc" text-anchor="middle">backup GitHub harian</text>
+<line class="ln" x1="152" y1="230" x2="211" y2="230" marker-end="url(#a)"/>
+<line class="ln" x1="211" y1="252" x2="152" y2="252" marker-end="url(#a)"/>
+<text x="181" y="222" class="lbl" text-anchor="middle">perintah</text>
+<text x="181" y="270" class="lbl" text-anchor="middle">laporan</text>
+<!-- Brain -->
+<rect class="n n-ok" x="215" y="360" width="170" height="74" rx="37"/>
+<text x="300" y="392" class="ttl" text-anchor="middle">Otak: Qwen 9B</text>
+<text x="300" y="411" class="dsc" text-anchor="middle">lewat Hermes · lokal</text>
+<line class="ln" x1="300" y1="292" x2="300" y2="356" marker-end="url(#a)"/>
+<text x="308" y="330" class="lbl">thinking OFF</text>
+<!-- teams -->
+<rect class="team" x="450" y="50" width="330" height="110" rx="12"/><text x="462" y="68" class="lbl">TIM KARIER</text>
+<rect class="team" x="450" y="180" width="330" height="100" rx="12"/><text x="462" y="198" class="lbl">TIM BELANJA</text>
+<rect class="team" x="450" y="300" width="330" height="70" rx="12"/><text x="462" y="318" class="lbl">ASISTEN</text>
+<rect class="team" x="450" y="390" width="330" height="76" rx="12"/><text x="462" y="408" class="lbl">STUDIO (side track)</text>
+<path class="ln" d="M387 240 H418 V105 H446" marker-end="url(#a)"/>
+<path class="ln" d="M418 240 V230 H446" marker-end="url(#a)"/>
+<path class="ln" d="M418 240 V335 H446" marker-end="url(#a)"/>
+<path class="ln" d="M418 335 V428 H446" marker-end="url(#a)" opacity=".5"/>
+<!-- KARI / FILLO -->
+<rect class="n n-wait" x="465" y="78" width="130" height="70" rx="10"/><circle class="t-wait" cx="481" cy="92" r="5"/>
+<text x="530" y="108" class="ttl" text-anchor="middle">KARI</text><text x="530" y="127" class="dsc" text-anchor="middle">cari kerja</text>
+<rect class="n n-ok" x="635" y="78" width="130" height="70" rx="10"/><circle class="t-ok" cx="651" cy="92" r="5"/>
+<text x="700" y="108" class="ttl" text-anchor="middle">FILLO</text><text x="700" y="127" class="dsc" text-anchor="middle">isi form</text>
+<line class="ln" x1="597" y1="113" x2="631" y2="113" marker-end="url(#a)"/>
+<!-- DEALO / CUAN -->
+<rect class="n n-block" x="465" y="205" width="130" height="64" rx="10"/><circle class="t-block pulse" cx="481" cy="219" r="5"/>
+<text x="530" y="233" class="ttl" text-anchor="middle">DEALO</text><text x="530" y="252" class="dsc" text-anchor="middle">lacak harga</text>
+<rect class="n n-plan" x="635" y="205" width="130" height="64" rx="10"/>
+<text x="700" y="233" class="ttl" text-anchor="middle">CUAN</text><text x="700" y="252" class="dsc" text-anchor="middle">promo kartu · F2</text>
+<line class="ln" x1="597" y1="237" x2="631" y2="237" marker-end="url(#a)" marker-start="url(#a)" opacity=".5"/>
+<!-- VIA -->
+<rect class="n n-wait" x="465" y="325" width="300" height="38" rx="10"/><circle class="t-wait" cx="481" cy="344" r="5"/>
+<text x="495" y="349" class="ttl">VIA</text><text x="530" y="349" class="dsc">baca window/URL, tawarkan agent</text>
+<!-- PIXO / video -->
+<rect class="n n-plan" x="465" y="416" width="140" height="40" rx="10"/><text x="535" y="441" class="ttl" text-anchor="middle">PIXO</text>
+<rect class="n n-plan" x="625" y="416" width="140" height="40" rx="10"/><text x="695" y="441" class="ttl" text-anchor="middle">Video lokal</text>
+<!-- Chrome -->
+<rect class="n n-ok" x="830" y="120" width="150" height="150" rx="14"/>
+<text x="905" y="152" class="ttl" text-anchor="middle">Chrome Ray</text>
+<text x="905" y="172" class="dsc" text-anchor="middle">profil Google kamu</text>
+<rect x="845" y="196" width="120" height="56" rx="8" fill="none" stroke="#ff2e7e" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="905" y="218" class="dsc" text-anchor="middle" style="fill:#ff2e7e;font-weight:600">extension</text>
+<text x="905" y="236" class="dsc" text-anchor="middle" style="fill:#ff2e7e;font-weight:600">belum terpasang</text>
+<line class="ln" x1="767" y1="105" x2="826" y2="140" marker-end="url(#a)"/>
+<text x="796" y="112" class="lbl">isi form</text>
+<path class="lh" d="M560 78 C600 40 800 40 840 196" marker-end="url(#ah)"/>
+<text x="610" y="44" class="lbl" style="fill:#ff2e7e">Glassdoor · Glints</text>
+<path class="lh" d="M530 271 V289 H905 V258" marker-end="url(#ah)"/>
+<text x="792" y="284" class="lbl" style="fill:#ff2e7e">baca toko</text>
+</svg>
+</div>
+<div class="legend"><span><i style="background:var(--ok)"></i>jalan</span><span><i style="background:var(--warn)"></i>jalan, perlu fix</span><span><i style="background:var(--hot)"></i>terblokir</span><span><i style="border:2px dashed var(--plan)"></i>rencana</span></div>
+</figure>
 </section>
 
-<figure>
-<svg viewBox="0 0 1000 400" role="img" aria-label="Roadmap VION: Now, F1 stabil, F2 CUAN, F3 agent applicant, F4 riset saham, dengan side track PIXO dan video lokal setelah F1. Posisi saat ini di Now menuju F1.">
-<defs>
-<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
-<marker id="arh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff2e7e"/></marker>
-</defs>
-<g font-family="Space Grotesk,Inter,sans-serif" font-size="13" fill="currentColor">
-<!-- phases -->
-<g>
-<rect x="10" y="40" width="170" height="64" rx="10" fill="#ff2e7e"/>
-<text x="95" y="66" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">Now</text>
-<text x="95" y="88" text-anchor="middle" fill="#fff">tugas Ray</text>
-<rect x="210" y="40" width="170" height="64" rx="10" fill="none" stroke="currentColor" stroke-width="2.5"/>
-<text x="295" y="66" text-anchor="middle" font-size="17" font-weight="700">F1 Stabil</text>
-<text x="295" y="88" text-anchor="middle">fondasi</text>
-<rect x="410" y="40" width="170" height="64" rx="10" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".75"/>
-<text x="495" y="66" text-anchor="middle" font-size="17" font-weight="700">F2 CUAN</text>
-<text x="495" y="88" text-anchor="middle">promo kartu</text>
-<rect x="610" y="40" width="170" height="64" rx="10" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".6"/>
-<text x="695" y="66" text-anchor="middle" font-size="17" font-weight="700">F3 Applicant</text>
-<text x="695" y="88" text-anchor="middle">tailor CV</text>
-<rect x="810" y="40" width="180" height="64" rx="10" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"/>
-<text x="900" y="66" text-anchor="middle" font-size="17" font-weight="700">F4 Saham</text>
-<text x="900" y="88" text-anchor="middle">riset market</text>
-<line x1="182" y1="72" x2="206" y2="72" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>
-<line x1="382" y1="72" x2="406" y2="72" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>
-<line x1="582" y1="72" x2="606" y2="72" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>
-<line x1="782" y1="72" x2="806" y2="72" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>
-</g>
-<!-- you are here -->
-<g class="pulse"><path d="M95 14 l8 12 h-16z" fill="#ff2e7e"/></g>
-<text x="110" y="24" fill="#ff2e7e" font-weight="700">posisi sekarang</text>
-<!-- items per phase -->
-<g font-family="Inter,sans-serif" font-size="12.5">
-<text x="18" y="138">• Load unpacked</text><text x="30" y="155">vion_chrome</text>
-<text x="18" y="178">• Bilang "lanjut"</text><text x="30" y="195">fix KARI + VIA</text>
-<text x="218" y="138">• DEALO stabil 3 hari</text>
-<text x="218" y="161">• Live scan progress</text><text x="230" y="178">di office UI</text>
-<text x="218" y="201">• Login KARI → .env</text>
-<text x="218" y="224">• KARI: 26/58 skor gagal</text>
-<text x="418" y="138">• Kartu BCA Ray</text>
-<text x="418" y="161">• Harga riil bareng</text><text x="430" y="178">DEALO</text>
-<text x="618" y="138">• CV + cover letter</text><text x="630" y="155">per role pilihan Ray</text>
-<text x="618" y="178">• Submit tetap via</text><text x="630" y="195">FILLO + "ya" Ray</text>
-<text x="818" y="138">• Agent riset saham</text>
-<text x="818" y="161">• VIA tawarkan saat</text><text x="830" y="178">Ray buka situs saham</text>
-</g>
-<!-- blocker arrow -->
-<path d="M95 210 C95 250 250 250 290 236" fill="none" stroke="#ff2e7e" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arh)"/>
-<text x="110" y="262" fill="#ff2e7e" font-family="Inter,sans-serif" font-size="12.5">extension membuka DEALO + Glassdoor/Glints</text>
-<!-- side track -->
-<line x1="210" y1="300" x2="990" y2="300" stroke="currentColor" stroke-dasharray="3 5" opacity=".5"/>
-<text x="10" y="305" font-weight="700">Side track</text>
-<rect x="380" y="318" width="250" height="56" rx="10" fill="none" stroke="currentColor" stroke-dasharray="6 4"/>
-<text x="505" y="341" text-anchor="middle" font-weight="700">GPU lock → PIXO</text>
-<text x="505" y="360" text-anchor="middle" font-family="Inter,sans-serif" font-size="12">satu model per waktu (Qwen ⇄ ComfyUI)</text>
-<rect x="660" y="318" width="250" height="56" rx="10" fill="none" stroke="currentColor" stroke-dasharray="6 4"/>
-<text x="785" y="341" text-anchor="middle" font-weight="700">Video lokal (WanGP)</text>
-<text x="785" y="360" text-anchor="middle" font-family="Inter,sans-serif" font-size="12">butuh GPU lock juga</text>
-<line x1="380" y1="300" x2="380" y2="318" stroke="currentColor" marker-end="url(#ar)"/>
-<text x="300" y="292" font-family="Inter,sans-serif" font-size="12">mulai setelah F1</text>
-<line x1="630" y1="346" x2="656" y2="346" stroke="currentColor" marker-end="url(#ar)"/>
-</g>
-</svg>
-<figcaption>Urutan fase VION. Pink = posisi sekarang dan blocker utama; garis putus-putus = side track yang baru mulai setelah F1 selesai.</figcaption>
-</figure>
-
-
+<section>
+<h2>Progress per fase</h2>
+<p class="sub">Bar hijau = item yang sudah selesai di fase itu.</p>
+<div class="phases" id="phases"></div>
+</section>
 
 <section>
-<h2>Roadmap detail: yang menahan progres</h2>
-<ul class="todo" id="todo"></ul>
+<h2>Status board per agent</h2>
+<p class="sub">Tiap agent ada di satu kolom sesuai kondisinya, dengan ringkasan 2 kalimat.</p>
+<div class="board" id="board"></div>
+</section>
+
+<section>
+<h2>Satu langkah, membuka banyak hal</h2>
+<p class="sub">Blocker yang perlu dibereskan dan apa yang terbuka setelahnya.</p>
+<div class="unl" id="unl"></div>
 </section>
 
 <section>
@@ -141,34 +191,46 @@ section{margin-top:44px}
 </main>
 <script>
 {
-const S={ok:['Jalan','s-ok'],wait:['Perlu fix','s-wait'],block:['Terblokir','s-block'],plan:['Rencana','s-plan']};
-const agents=[
-['VION (core)','Lead + otak','ok','VION sudah jalan sebagai pusat: semua call Qwen 3.5-9B Q6 lewat Hermes, thinking OFF kecuali compare gambar/dokumen panjang. Backup GitHub harian aktif.'],
-['Office UI + Telegram','Tampilan + notifikasi','ok','Office UI sudah ready, semua screen storyboard jadi dan Telegram Topics (Karier, Belanja, VIA, VION) sudah live. Tinggal satu screen: live scan progress (F1).'],
-['KARI','Job seeker','wait','KARI sudah jalan scan LinkedIn, Michael Page dan Kalibrr dengan filter non-IT. Perlu fix: 26 dari 58 role gagal dapat skor, dan Glassdoor/Glints menunggu extension Chrome.'],
-['FILLO','Form filler','ok','FILLO sudah ready: pre-fill form dari antrean pakai Chrome kamu, lengkap dengan salary tier dari guide MP + Robert Walters. Submit tetap hanya setelah "ya" dari kamu.'],
-['DEALO','Price tracker','block','DEALO sudah dibangun (Playwright + SQLite, cari 3 harga termurah lintas toko). Tapi belum bisa jalan karena extension "VION on Chrome" belum terpasang.'],
-['VIA','Asisten laptop','wait','VIA v1 sudah jalan: baca window title/URL, popup tawaran agent, dan blocklist app bank/password. Vision native sudah disetujui tapi masih on hold.'],
-['CUAN','Promo kartu/bank','plan','CUAN belum mulai, dijadwalkan di F2. Daftar kartu BCA kamu sudah dicatat untuk hitung harga riil bareng DEALO.'],
-['Applicant','Tailor CV (nama TBD)','plan','Agent applicant belum mulai, dijadwalkan di F3. Tugasnya bikin CV + cover letter per role pilihan kamu, lalu kirim lewat FILLO.'],
-['PIXO + video lokal','Side track','plan','PIXO (aset visual ComfyUI) dan video lokal (WanGP) belum mulai, menunggu F1 selesai. Keduanya butuh GPU lock dulu supaya tidak bentrok VRAM dengan Qwen.']
-];
-const hl=[['4','agent jalan (VION, KARI, FILLO, VIA)','var(--ok)'],['2','perlu fix (KARI, VIA)','var(--warn)'],['1','terblokir (DEALO)','var(--hot)'],['F1','fase berikutnya: stabilkan fondasi','var(--ink)']];
-document.getElementById('hl').innerHTML=hl.map(([n,t,c])=>`<div><b style="color:${c}">${n}</b><span>${t}</span></div>`).join('');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('agents').innerHTML=agents.map(([n,r,s,d])=>`<div class="ag"><h3>${esc(n)}<span class="pill ${S[s][1]}">${S[s][0]}</span></h3><div class="role">${esc(r)}</div><p>${esc(d)}</p></div>`).join('');
-const todo=[
-['now','Pasang extension "VION on Chrome"','Chrome → chrome://extensions → Developer mode → Load unpacked → C:\\Claude\\VION\\office\\vion_chrome. Membuka DEALO + Glassdoor/Glints.'],
-['now','Bilang "lanjut" untuk fix KARI + vision VIA','Dua pekerjaan ini sudah disetujui tapi on hold.'],
-['f1','DEALO stabil 3 hari berturut-turut','Mulai dihitung setelah extension terpasang.'],
-['f1','Pindah login KARI ke .env','Ganti Password Offline.txt; secret tidak pernah di-commit.'],
-['f1','Live scan progress di office UI','Satu-satunya screen storyboard yang belum dibangun.']
+const $=id=>document.getElementById(id);
+const hl=[['3','ready (VION, Office UI, FILLO)','var(--ok)'],['2','jalan, perlu fix (KARI, VIA)','var(--warn)'],['1','terblokir (DEALO)','var(--hot)'],['3','masih rencana (CUAN, Applicant, PIXO)','var(--plan)']];
+$('hl').innerHTML=hl.map(([n,t,c])=>`<div><b style="color:${c}">${n}</b><span>${t}</span></div>`).join('');
+
+const phases=[
+{n:'F0 Fondasi',k:'selesai',items:['Office UI + Telegram Topics','KARI, FILLO, VIA v1','DEALO dibangun','Qwen via Hermes + backup'],done:4},
+{n:'Now',k:'tugas Ray',now:1,items:['Pasang extension Chrome','Bilang "lanjut" (KARI + VIA)'],done:0},
+{n:'F1 Stabil',k:'fondasi kuat',items:['DEALO stabil 3 hari','Live scan progress','Login KARI ke .env'],done:0},
+{n:'F2 CUAN',k:'promo kartu',items:['Promo kartu BCA','Harga riil + DEALO'],done:0},
+{n:'F3 Applicant',k:'tailor CV',items:['CV + cover letter','Kirim via FILLO'],done:0},
+{n:'F4 Saham',k:'riset market',items:['Agent riset saham','VIA tawarkan otomatis'],done:0}
 ];
-document.getElementById('todo').innerHTML=todo.map(([k,t,d])=>`<li class="${k}"><b>${k==='now'?'Ray · ':'F1 · '}${esc(t)}</b><span>${esc(d)}</span></li>`).join('');
+$('phases').innerHTML=phases.map(p=>`<div class="ph${p.now?' now':''}">${p.now?'<span class="tag">posisi sekarang</span>':''}<h3>${esc(p.n)}</h3><div class="k">${esc(p.k)} · ${p.done}/${p.items.length}</div><div class="bar"><i style="width:${Math.round(p.done/p.items.length*100)}%"></i></div><ul>${p.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+const cols=[['ready','Ready','var(--ok)'],['fix','Jalan, perlu fix','var(--warn)'],['block','Terblokir','var(--hot)'],['plan','Rencana','var(--plan)']];
+const agents=[
+['ready','VION (core)','Lead + otak','VION sudah jalan sebagai pusat: semua call Qwen 3.5-9B Q6 lewat Hermes, thinking OFF kecuali compare gambar/dokumen panjang. Backup GitHub harian aktif.'],
+['ready','Office UI + Telegram','Tampilan + notifikasi','Office UI sudah ready, semua screen storyboard jadi dan Telegram Topics (Karier, Belanja, VIA, VION) sudah live. Tinggal satu screen: live scan progress (F1).'],
+['ready','FILLO','Form filler','FILLO sudah ready: pre-fill form dari antrean pakai Chrome kamu, lengkap dengan salary tier dari guide MP + Robert Walters. Submit tetap hanya setelah "ya" dari kamu.'],
+['fix','KARI','Job seeker','KARI sudah jalan scan LinkedIn, Michael Page dan Kalibrr dengan filter non-IT. Perlu fix: 26 dari 58 role gagal dapat skor, dan Glassdoor/Glints menunggu extension Chrome.'],
+['fix','VIA','Asisten laptop','VIA v1 sudah jalan: baca window title/URL, popup tawaran agent, dan blocklist app bank/password. Vision native sudah disetujui tapi masih on hold.'],
+['block','DEALO','Price tracker','DEALO sudah dibangun (Playwright + SQLite, cari 3 harga termurah lintas toko). Tapi belum bisa jalan karena extension "VION on Chrome" belum terpasang.'],
+['plan','CUAN','Promo kartu/bank · F2','CUAN belum mulai, dijadwalkan di F2. Daftar kartu BCA kamu sudah dicatat untuk hitung harga riil bareng DEALO.'],
+['plan','Applicant','Tailor CV · F3','Agent applicant belum mulai, dijadwalkan di F3. Tugasnya bikin CV + cover letter per role pilihan kamu, lalu kirim lewat FILLO.'],
+['plan','PIXO + video lokal','Side track','PIXO (aset visual ComfyUI) dan video lokal (WanGP) belum mulai, menunggu F1 selesai. Keduanya butuh GPU lock dulu supaya tidak bentrok VRAM dengan Qwen.']
+];
+$('board').innerHTML=cols.map(([k,t,c])=>{const a=agents.filter(x=>x[0]===k);return `<div class="col" style="--c:${c}"><h3>${t}<span>${a.length}</span></h3>${a.map(([,n,r,d])=>`<div class="cd"><b>${esc(n)}</b><div class="r">${esc(r)}</div><p>${esc(d)}</p></div>`).join('')}</div>`}).join('');
+
+const unl=[
+['Ray','Pasang extension "VION on Chrome"','chrome://extensions → Developer mode → Load unpacked → C:\\Claude\\VION\\office\\vion_chrome',['DEALO jalan','KARI: Glassdoor','KARI: Glints','Hitungan "stabil 3 hari" mulai']],
+['Ray','Bilang "lanjut"','Dua pekerjaan sudah disetujui tapi on hold',['Fix skor KARI (26/58)','Vision native VIA']],
+['F1','Selesaikan F1','DEALO stabil, live scan progress, login KARI ke .env',['Mulai CUAN (F2)','GPU lock → PIXO','Video lokal']]
+];
+$('unl').innerHTML=unl.map(([w,t,d,c])=>`<div class="u"><div><span class="who${w==='F1'?' f1':''}">${esc(w)}</span><b>${esc(t)}</b><small>${esc(d)}</small></div><div class="arr">→</div><div class="chips">${c.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div></div>`).join('');
+
 const log=[
 ['Minggu 18 Des 2026 (versi pertama)',['Roadmap pertama dibuat dari status 8 sampai 18 Des.','KARI dan FILLO dipisah: KARI cari, link yang di-paste masuk ke FILLO.','Aturan thinking Qwen per task aktif; semua call Qwen lewat Hermes.','Salary tier FILLO (30/35/40 jt) + guide MP & Robert Walters aktif.','Ditemukan: extension Chrome belum pernah terpasang, jadi DEALO belum pernah jalan lewat Chrome.']]
 ];
-document.getElementById('log').innerHTML=log.map(([w,items],i)=>`<details${i?'':' open'}><summary>${esc(w)}</summary><ul>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('');
+$('log').innerHTML=log.map(([w,items],i)=>`<details${i?'':' open'}><summary>${esc(w)}</summary><ul>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('');
 }
 </script>
 </body>
